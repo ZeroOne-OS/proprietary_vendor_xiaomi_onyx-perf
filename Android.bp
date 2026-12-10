@@ -230,25 +230,6 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
-cc_prebuilt_binary {
-    name: "qsap_qapeservice",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/qsap_qapeservice",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    check_elf_files: false,
-    prefer: true,
-    soc_specific: true,
-}
-
 prebuilt_etc_xml {
     name: "vendor.qti.hardware.perf2.xml",
     owner: "xiaomi",

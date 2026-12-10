@@ -1,37 +1,34 @@
 # Qualcomm perf stack (perfd) and BoostFramework jars from the onyx stock dump
-# OS3.0.303.0.WOLMIXM (onyx_global_images_OS3.0.303.0.WOLMIXM_20260710.0000.00_16.0_global).
-# perf2-hal-service and the 28 vendor/lib64 libraries that changed in OS4 come from
-# OS4.0.2.0.XOLMIXM (Global). The configs stay OS3 based with our tuning, and qsap_qapeservice stays
-# OS3 (OS4 dropped it). setup-blobs.py copies from one dump, so feed it a dump with both mixed in.
+# OS4.0.2.0.XOLMIXM (Global). The perfd configs are OS4 with our
+# tuning merged in (perfboostsconfig.xml). qsap_qapeservice is gone, as in OS4.
+# setup-blobs.py copies from one dump, so feed it a dump with the tuned configs in place.
 # Only DerpFest builds use it (its frameworks/base has BoostFramework); Evolution X keeps libperfmgr.
 # thermalbreakboostconfig.xml is left out on purpose: onyx-thermalbreak (device tree) is the only
 # writer of mi_thermald's boost node.
 # poweropt-service is left out: it crashed in a loop on DerpFest (SIGSEGV in libpowercore's
 # PowerOptXMLParser destructor, in libtinyxml2), and nothing else loads libpowercore.
-# The seccomp policies of perfservice and qsap_qapeservice are in the device tree (perf/seccomp):
-# stock's Android 16 lists kill them with SIGSYS on Android 17.
+# The seccomp policy of perfservice is in the device tree (perf/seccomp):
+# the OS3 (Android 16) stock list killed it with SIGSYS on Android 17.
 
 # BoostFramework (QPerformance and UxPerformance go in PRODUCT_BOOT_JARS)
-system/framework/QPerformance.jar|08a45ff376db078e47cab9e5c18a89b4bb7476c8
-system/framework/QXPerformance.jar|0e97ea4f975f66d79da9e5e687edd00dab05181b
-system/framework/UxPerformance.jar|e8e4935d439ea759016ff2358a78ce4b752f1bcf
-system/lib64/vendor.qti.hardware.perf2-V1-ndk.so|7043a0fab24f3a14f6e3587d9724f8b3afe73285
-system_ext/app/workloadclassifier/workloadclassifier.apk|3821af82a56f29f1d4955cf440a00c3f3367ea27
-system_ext/bin/perfservice|c2f0f25b9904d58be2b43649191bdae1aae50031
-system_ext/etc/perf/wlc_model.tflite|83cf4df067bc14c78f31943f32bcaf6f32419125
-system_ext/lib64/libqti-at.so|3421cb79594bc2b1009e7b3da8d76f6ef18e36ee
-system_ext/lib64/libqti-iopd-client_system.so|ba5be7cabb002e936dc3ceaf107f280ddc53aabc
-system_ext/lib64/libqti-perfd-client_system.so|a7ce51bbfa0aedbda9ebaeaa5f232cf8995f8249
-system_ext/lib64/libqti_performance.so|693386977e6c787d3608946ee0274749da623ab5
-system_ext/lib64/libqti_workloadclassifiermodel.so|e074c3e568484f7b9132eec8b25ec92d207e7bff
-system_ext/lib64/vendor.qti.hardware.iop@2.0.so|e0faac1d83b3bc5e6c529b3425a6a5528ed8012b
+system/framework/QPerformance.jar|a5f9934751673c22262f165a4fea799b01850991
+system/framework/QXPerformance.jar|786ea35d9949e4e307c8c5dac6dc315e8fe9214c
+system/framework/UxPerformance.jar|0bb8cf22670f98633a5f3dd6f2ac1e0308d0d518
+system/lib64/vendor.qti.hardware.perf2-V1-ndk.so|4db8165f7cd39238efb0604b220b3aa62841b578
+system_ext/app/workloadclassifier/workloadclassifier.apk|6e75a5d05060e850f80cd2634a342c5050b5d261
+system_ext/bin/perfservice|4c1161f343faef825e53926a236711e5ffbbab5c
+system_ext/etc/perf/wlc_model.tflite|fc7235887f14831350bd6c65d4e22777b2426720
+system_ext/lib64/libqti-at.so|8670495d335c74f2620923c3c73f0615c7655da4
+system_ext/lib64/libqti-iopd-client_system.so|8227cfff0c0d04b2f62f1880a3d3d2486ed25d00
+system_ext/lib64/libqti-perfd-client_system.so|87b391d6358b3ed9ff0392095a28c369e5f5405a
+system_ext/lib64/libqti_performance.so|b4ae75b5fac29485b616611bf0987dfb5e5b4af7
+system_ext/lib64/libqti_workloadclassifiermodel.so|1bc5be30c78d98bc1203a221a9d20a5f995a9986
+system_ext/lib64/vendor.qti.hardware.iop@2.0.so|0a3563df798241b142668ecc22ff68c59930444d
 
 # Perf HAL
 vendor/bin/hw/vendor.qti.hardware.perf2-hal-service|52eae923673a6b9d4013bdd317c17eea5302daa8
 vendor/bin/qlm-service|8f5d4d89c343c0e5be9a1bdaf4d18336d10c0055
-vendor/bin/qsap_qapeservice|b3c3147fd74d17b79ceea35078005833244fedc4
 vendor/etc/init/init.qlm-service.rc|ca1152b1eaadfb438562b0bd488ee923a05f02c5
-vendor/etc/init/vendor.qsap.qapeservice.rc|3f3230102529b8f29726c4c93ed0d8b68e845c6e
 vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc|fc1cd8acaa4c8c7760c3da368685bbfd870919b8
 vendor/etc/lm/AppClassifierFeature.xml|d4677644f1466905a02d1b1d81277a4f72b3afe0
 vendor/etc/lm/LightningLaunchesFeature.xml|b640094d43a6f3ca8b2ba9683eb0e8aa07ad07e2
@@ -41,7 +38,7 @@ vendor/etc/lm/ProCompFeature.xml|63016a2ceb367ac6d919baaa0c4735be7c7d77c2
 vendor/etc/lm/QAPE.xml|19e5735f6c639b6ab3aafa62f34df0110255c11b
 vendor/etc/lm/QGPE.xml|264057862d972736551da6eefa51d12369b005f3
 vendor/etc/lm/QGPEActionMap.xml|1a25b917d6b4a2b3958d2a265a128c49e07a4b56
-vendor/etc/lm/SagtFeature.xml|e3e68301c93008d57bf4dee477327e5623527d26
+vendor/etc/lm/SagtFeature.xml|4a2fc43d9f8112ed903167e0a296feb936db1e53
 vendor/etc/lm/SilkyScrollsFeature.xml|145030ec1f8936d1c2dab0dbe76fa43ef14cd422
 vendor/etc/lm/prekill/prekill_2GB.data|c731aed560f7a8f0ac077ec989cc9c6e106e4cc5
 vendor/etc/lm/prekill/prekill_4GB.data|d44007e12419b7e433ab26d3534d104fa4a88b72
@@ -50,10 +47,10 @@ vendor/etc/perf/avcsysnodesconfigs.xml|086837aca168c81ace587d612ba0787c1d4e7dac
 vendor/etc/perf/commonresourceconfigs.xml|9ef4af56e05242e17cc3d21f3aaea5a2b0ea9791
 vendor/etc/perf/commonsysnodesconfigs.xml|024dcf9802198228aed4ae1a2360750fa1fbae8e
 vendor/etc/perf/factorsconfig.xml|6dfb734d371d2a24a9f90e46195505eee3230832
-vendor/etc/perf/perfboostsconfig.xml|dc54549384261f95663695321ebc6a14187eb7dd
-vendor/etc/perf/perfboostselection.xml|1d8f4297abb95fbfdc6fdcbd4eed09e638d9b106
-vendor/etc/perf/perfconfigstore.xml|d9691586e21b35d53168485da54ce60c88940c5a
-vendor/etc/perf/qapeboostsconfig.xml|1db0b08943d105646ed09432d3181bb09c40b106
+vendor/etc/perf/perfboostsconfig.xml|7fc3c3e31120b5109cb61ac76d82be337992c8a5
+vendor/etc/perf/perfboostselection.xml|4ae24dc2b00395c2b7d7a3bc4232e1b4272f0249
+vendor/etc/perf/perfconfigstore.xml|8d9f257adbc268517d5c40485bea2f102412c4cc
+vendor/etc/perf/qapeboostsconfig.xml|7791163b35a7dbefb0c2bf4953ae9030221563f8
 vendor/etc/perf/qapeconfigstore.xml|43b993964384a9f8a780d1a83bf6e2511546fbad
 vendor/etc/perf/qapegameconfig.txt|d902b11f632b9950bc0bab4407ccc932a4c991f1
 vendor/etc/perf/targetavcsysnodesconfigs.xml|d9ca125dab726c9c25ef5f6cf4b313684ecb9ac4
@@ -62,7 +59,7 @@ vendor/etc/perf/targetresourceconfigs.xml|e89bbb34850de47788bfddede2d7c1378e82d5
 vendor/etc/perf/targetsysnodesconfigs.xml|1636dc769389ee9d011f72ff93639b41fd4204cb
 vendor/etc/perf/testcommonresourceconfigs.xml|5ebc7075370c64fe9994b4fdbe7b54a5eef2b34a
 vendor/etc/perf/testtargetresourceconfigs.xml|398fff35fd586c514d3aa25f5163b3241ec22a3f
-vendor/etc/perf/thermal-boost.conf|634449ec84599511cc3f76102d61be0a35ea6ad8
+vendor/etc/perf/thermal-boost.conf|ba073e390d60fa3796a04873264b5b7f8d510744
 vendor/etc/qlm_config.xml|4884b9d3c4ebf4eb9728e5ae43ba2c59e497510d
 vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml|bce83985c2e6f1ca205c93fadf86ca4e1da6bd36
 vendor/lib64/libapengine.so|cf5858d8af8972b5141a98c28244756c79a156fa
