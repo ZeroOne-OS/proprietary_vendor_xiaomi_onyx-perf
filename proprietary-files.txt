@@ -1,5 +1,8 @@
 # Qualcomm perf stack (perfd) and BoostFramework jars from the onyx stock dump
 # OS3.0.303.0.WOLMIXM (onyx_global_images_OS3.0.303.0.WOLMIXM_20260710.0000.00_16.0_global).
+# perf2-hal-service and the 28 vendor/lib64 libraries that changed in OS4 come from
+# OS4.0.2.0.XOLMIXM (Global). The configs stay OS3 based with our tuning, and qsap_qapeservice stays
+# OS3 (OS4 dropped it). setup-blobs.py copies from one dump, so feed it a dump with both mixed in.
 # Only DerpFest builds use it (its frameworks/base has BoostFramework); Evolution X keeps libperfmgr.
 # thermalbreakboostconfig.xml is left out on purpose: onyx-thermalbreak (device tree) is the only
 # writer of mi_thermald's boost node.
@@ -24,7 +27,7 @@ system_ext/lib64/libqti_workloadclassifiermodel.so|e074c3e568484f7b9132eec8b25ec
 system_ext/lib64/vendor.qti.hardware.iop@2.0.so|e0faac1d83b3bc5e6c529b3425a6a5528ed8012b
 
 # Perf HAL
-vendor/bin/hw/vendor.qti.hardware.perf2-hal-service|4fd30c259387f4f6dcd07e345cb898d91fa58f77
+vendor/bin/hw/vendor.qti.hardware.perf2-hal-service|52eae923673a6b9d4013bdd317c17eea5302daa8
 vendor/bin/qlm-service|8f5d4d89c343c0e5be9a1bdaf4d18336d10c0055
 vendor/bin/qsap_qapeservice|b3c3147fd74d17b79ceea35078005833244fedc4
 vendor/etc/init/init.qlm-service.rc|ca1152b1eaadfb438562b0bd488ee923a05f02c5
@@ -62,35 +65,35 @@ vendor/etc/perf/testtargetresourceconfigs.xml|398fff35fd586c514d3aa25f5163b3241e
 vendor/etc/perf/thermal-boost.conf|634449ec84599511cc3f76102d61be0a35ea6ad8
 vendor/etc/qlm_config.xml|4884b9d3c4ebf4eb9728e5ae43ba2c59e497510d
 vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml|bce83985c2e6f1ca205c93fadf86ca4e1da6bd36
-vendor/lib64/libapengine.so|3568dff53964e682c10b3a22315a4ac08407eb90
-vendor/lib64/libappclassifier.so|bdf3f505209c86d1ee4fc6ac8deb9e011f9c2572
-vendor/lib64/liblearningmodule.so|2ac40d406fddfa59c1b28cf2a8648714a5ae9bc3
-vendor/lib64/liblightninglaunches.so|e3c030f8eb4c186d34a958f21800beef23f68c05
-vendor/lib64/liblmutils-ns.so|19dd8b89248ff032b1f5f036ecca9915d7b937e7
-vendor/lib64/libmemperfd.so|c9479e4a9f29c3a59d53f3bc6cafc61e87372f00
-vendor/lib64/libmeters-ns.so|dd7b2d8636fdb7be57c1fd6776fea37b9ed06d62
-vendor/lib64/libmeters.so|903e96247c589d740c4d6dcd3acba621f03f5ee8
-vendor/lib64/libperfconfig.so|5fd4acc514c70e9b9d846ea7c5bd0a80cfad7da4
-vendor/lib64/libperfdb.so|8b4013b634b6fe25fc1d9ec45b1681d13deb7367
-vendor/lib64/libperfioctl.so|39c83872a4ca34718412ad8899ceef57e71a4691
-vendor/lib64/libprefapps.so|e459b21c8d8979f448a3c44f73c518f0f373a53d
-vendor/lib64/libprekill.so|3b65ada87568fcb9695d277f93208fbc3f0723d1
-vendor/lib64/libprocomp.so|34833a3a0baa6118c9fce6a3f87f02292738eb90
+vendor/lib64/libapengine.so|cf5858d8af8972b5141a98c28244756c79a156fa
+vendor/lib64/libappclassifier.so|44bab58eeaef87fc96e9b2e75da617eafa8979c5
+vendor/lib64/liblearningmodule.so|a04205da0e5d2fc75f3d56d9472d79e2c7f71e69
+vendor/lib64/liblightninglaunches.so|113423203dd700df2063d1356b593f5ee228eeec
+vendor/lib64/liblmutils-ns.so|69266cc2d06938d86a0596458df61e04ac4440a5
+vendor/lib64/libmemperfd.so|08612c67e8a9159bb9591a1ba17683687a08f8e5
+vendor/lib64/libmeters-ns.so|8ee9b1279dc18638952393f0f317e808d20824b2
+vendor/lib64/libmeters.so|5e9745ab6cd0713bcdabaed1f90103175c5a8b09
+vendor/lib64/libperfconfig.so|0b89cdf08a64fcde518df52a8f8c3f7caa99bb6c
+vendor/lib64/libperfdb.so|86c7fb6bb2c4478e7730f09c417903fa2a48d90b
+vendor/lib64/libperfioctl.so|d4f02a43505e92acc4e98865d6e949ede8f529cb
+vendor/lib64/libprefapps.so|2dca2b5b628537053afaaf378795239f5850b5a1
+vendor/lib64/libprekill.so|a4b759d9a4a4ac14249b081d106095e288fe39e7
+vendor/lib64/libprocomp.so|4939229ac72a844e5409022da69372818ee1749a
 vendor/lib64/libq-perflog.so|1f4f754dce6d65c52750f2183e208b0b2dbcb069
 vendor/lib64/libqape_oem_ext.so|afc252375f9d078b2c2d38fa3b763fd5499f793f
-vendor/lib64/libqapesdk.so|f3be003d9d2ad769eadb169263b3c1607c5aa49b
-vendor/lib64/libqti-appclassifier.so|7205dfae55267f71c56767d7727154e28f646628
-vendor/lib64/libqti-lllite.so|278ed2bb8137738095f209c2beeb96b5b57a79df
-vendor/lib64/libqti-perfd-client.so|ba271cfcec9af1ca05cabe879bbc4b215f93f4ac
-vendor/lib64/libqti-perfd.so|8eb31b85c444c528272c54ab543800ac3a6a0beb
-vendor/lib64/libqti-perfextn-intf.so|3c9af6721d26427a06e01293adda6273ccb7558d
-vendor/lib64/libqti-s3tf.so|3cfc05bd98b153b52b0885fc623815d4424afbc9
-vendor/lib64/libqti-scenariod.so|c369faa0ac420790a58800b8f13b6a65ad4b88d0
-vendor/lib64/libqti-sslite.so|dde6fd8691192353d484bcecfddac80f14a79f60
-vendor/lib64/libqti-util.so|4bc6bb41dfe9d799f7623914b20ad4b4d3f6ad9d
+vendor/lib64/libqapesdk.so|67522939cab45546ef6027e6ced51774b5e5a343
+vendor/lib64/libqti-appclassifier.so|e5e26168f8efc576f24d6d8119b43783ed25025e
+vendor/lib64/libqti-lllite.so|34a99cbd5d4d30349071a4b322cb18f0d17c45d7
+vendor/lib64/libqti-perfd-client.so|207fd7a3fe04ea52c094689aa28af378dabd96f2
+vendor/lib64/libqti-perfd.so|34148844b429cf21c10c739a7b690f7a9ddcdb62
+vendor/lib64/libqti-perfextn-intf.so|42332422c3acac4d1982f245438d6440ee28219a
+vendor/lib64/libqti-s3tf.so|b32018f51df3fe345dc9972a128467c0625b62f4
+vendor/lib64/libqti-scenariod.so|f6595bc8adcc19b64d691cd56d403b1839246655
+vendor/lib64/libqti-sslite.so|d8401167610ffbfae7f4e2ea6730f93924091d83
+vendor/lib64/libqti-util.so|7b216ee2a2f93f86c6d623f1e0a53572739dc665
 vendor/lib64/libqti-utils.so|59c7f20832448102f4f0fdfb0b4d2ebd6a07fcd2
-vendor/lib64/libsagt.so|44345ae66a4a0a18a5cf5f1c3dbbe08a6af16660
-vendor/lib64/libsilkyscrolls.so|109e59dbf44bc93d0a1c88e00ca32aaec5669b97
+vendor/lib64/libsagt.so|cb08cd8ec8f246a59ddc63a089439e24b2e6282f
+vendor/lib64/libsilkyscrolls.so|cec5a1e5dad303c63d41b46f3c3a0fbadcadc578
 vendor/lib64/libskewknob.so|5a6afbf6f6416f1c9025dc13e3dbda7d93ddec0e
-vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so|21eb18fe76c4d78f5546b47d282735061f5c2e78
-vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so|a31b746a0a4323369fff2ada54478e51fbe1a4b4
+vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so|1668483caab6cedaeeee369ed3b55b4364099a96
+vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so|8f2adb0157f8b387d5296deae6a68b1755c7c703
