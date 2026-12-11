@@ -17,6 +17,7 @@ system/framework/UxPerformance.jar|0bb8cf22670f98633a5f3dd6f2ac1e0308d0d518
 system/lib64/vendor.qti.hardware.perf2-V1-ndk.so|4db8165f7cd39238efb0604b220b3aa62841b578
 system_ext/app/workloadclassifier/workloadclassifier.apk|6e75a5d05060e850f80cd2634a342c5050b5d261
 system_ext/bin/perfservice|4c1161f343faef825e53926a236711e5ffbbab5c
+system_ext/etc/perf/scaler_params.pb|06a8139169a17a3bc9eb7390be79810f15205610
 system_ext/etc/perf/wlc_model.tflite|fc7235887f14831350bd6c65d4e22777b2426720
 system_ext/lib64/libqti-at.so|8670495d335c74f2620923c3c73f0615c7655da4
 system_ext/lib64/libqti-iopd-client_system.so|8227cfff0c0d04b2f62f1880a3d3d2486ed25d00
