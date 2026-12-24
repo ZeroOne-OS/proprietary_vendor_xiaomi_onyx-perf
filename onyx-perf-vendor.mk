@@ -89,4 +89,5 @@ PRODUCT_PACKAGES += \
     libsilkyscrolls \
     libskewknob \
     vendor.qti.hardware.perf2-V1-ndk_vendor \
-    vendor.qti.memory.pasrmanager-V1-ndk
+    vendor.qti.memory.pasrmanager-V1-ndk \
+    libtfl_qc

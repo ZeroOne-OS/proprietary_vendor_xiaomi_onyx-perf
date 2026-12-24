@@ -23,7 +23,7 @@ system_ext/lib64/libqti-at.so|8670495d335c74f2620923c3c73f0615c7655da4
 system_ext/lib64/libqti-iopd-client_system.so|8227cfff0c0d04b2f62f1880a3d3d2486ed25d00
 system_ext/lib64/libqti-perfd-client_system.so|87b391d6358b3ed9ff0392095a28c369e5f5405a
 system_ext/lib64/libqti_performance.so|b4ae75b5fac29485b616611bf0987dfb5e5b4af7
-system_ext/lib64/libqti_workloadclassifiermodel.so|1bc5be30c78d98bc1203a221a9d20a5f995a9986
+system_ext/lib64/libqti_workloadclassifiermodel.so|f52881559f11491647e64f377a5592cf5e6e44cd
 system_ext/lib64/vendor.qti.hardware.iop@2.0.so|0a3563df798241b142668ecc22ff68c59930444d
 
 # Perf HAL

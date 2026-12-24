@@ -17,3 +17,6 @@ package names) to perfd. The Evolution X build keeps libperfmgr and never checks
 
 `thermalbreakboostconfig.xml` is not shipped: without it perfd leaves mi_thermald's boost node alone,
 and onyx-thermalbreak in the device tree stays its only writer.
+
+`compat/libtfl_qc.so` is AOSP's `libtflite.so` of Android 17 (external/tensorflow, Apache 2.0) with
+another soname, for `libqti_workloadclassifiermodel.so` only: QPR2's TensorFlow Lite has a different ABI.
