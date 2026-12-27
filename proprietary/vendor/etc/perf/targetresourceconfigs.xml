@@ -215,7 +215,7 @@ as anyway perflock calls of these resources would fail. -->
         <Config MajorValue="0xD" MinorValue="0x16" Supported="yes" Target="tuna"/>
         <Config MajorValue="0xD" MinorValue="0x17" Supported="no" />
         <Config MajorValue="0xD" MinorValue="0x18" Supported="no" />
-        <Config MajorValue="0xD" MinorValue="0x20" Supported="no" />
+        <Config MajorValue="0xD" MinorValue="0x20" Supported="yes" Target="tuna"/>
         <Config MajorValue="0xD" MinorValue="0x24" Supported="no" />
         <Config MajorValue="0xD" MinorValue="0x25" Supported="no" />
         <Config MajorValue="0xD" MinorValue="0x27" Supported="no" />
