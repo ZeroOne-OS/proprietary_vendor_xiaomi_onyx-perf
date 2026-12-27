@@ -43,7 +43,7 @@ vendor/etc/perf/avcsysnodesconfigs.xml|086837aca168c81ace587d612ba0787c1d4e7dac
 vendor/etc/perf/commonresourceconfigs.xml|9ef4af56e05242e17cc3d21f3aaea5a2b0ea9791
 vendor/etc/perf/commonsysnodesconfigs.xml|024dcf9802198228aed4ae1a2360750fa1fbae8e
 vendor/etc/perf/factorsconfig.xml|6dfb734d371d2a24a9f90e46195505eee3230832
-vendor/etc/perf/perfboostsconfig.xml|7fc3c3e31120b5109cb61ac76d82be337992c8a5
+vendor/etc/perf/perfboostsconfig.xml|ca8c064ef71c2210046cbb48adf0a3a63cf9689d
 vendor/etc/perf/perfboostselection.xml|4ae24dc2b00395c2b7d7a3bc4232e1b4272f0249
 vendor/etc/perf/perfconfigstore.xml|8d9f257adbc268517d5c40485bea2f102412c4cc
 vendor/etc/perf/qapeboostsconfig.xml|7791163b35a7dbefb0c2bf4953ae9030221563f8
