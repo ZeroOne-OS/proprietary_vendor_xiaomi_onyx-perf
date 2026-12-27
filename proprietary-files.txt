@@ -33,17 +33,12 @@ vendor/etc/init/init.qlm-service.rc|ca1152b1eaadfb438562b0bd488ee923a05f02c5
 vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc|fc1cd8acaa4c8c7760c3da368685bbfd870919b8
 vendor/etc/lm/AppClassifierFeature.xml|d4677644f1466905a02d1b1d81277a4f72b3afe0
 vendor/etc/lm/LightningLaunchesFeature.xml|b640094d43a6f3ca8b2ba9683eb0e8aa07ad07e2
-vendor/etc/lm/PreKillFeature.xml|457001873c33eba8a3997b6334aa358f715be5fe
 vendor/etc/lm/PrefAppsFeature.xml|cbc8e751fedbaea63efef8780a1e5567ab39cf17
-vendor/etc/lm/ProCompFeature.xml|63016a2ceb367ac6d919baaa0c4735be7c7d77c2
 vendor/etc/lm/QAPE.xml|19e5735f6c639b6ab3aafa62f34df0110255c11b
 vendor/etc/lm/QGPE.xml|264057862d972736551da6eefa51d12369b005f3
 vendor/etc/lm/QGPEActionMap.xml|1a25b917d6b4a2b3958d2a265a128c49e07a4b56
 vendor/etc/lm/SagtFeature.xml|4a2fc43d9f8112ed903167e0a296feb936db1e53
 vendor/etc/lm/SilkyScrollsFeature.xml|145030ec1f8936d1c2dab0dbe76fa43ef14cd422
-vendor/etc/lm/prekill/prekill_2GB.data|c731aed560f7a8f0ac077ec989cc9c6e106e4cc5
-vendor/etc/lm/prekill/prekill_4GB.data|d44007e12419b7e433ab26d3534d104fa4a88b72
-vendor/etc/lm/prekill/prekill_6GB.data|47950cc5b21ab6e48cd2177d0fe76a3dd30c7cd2
 vendor/etc/perf/avcsysnodesconfigs.xml|086837aca168c81ace587d612ba0787c1d4e7dac
 vendor/etc/perf/commonresourceconfigs.xml|9ef4af56e05242e17cc3d21f3aaea5a2b0ea9791
 vendor/etc/perf/commonsysnodesconfigs.xml|024dcf9802198228aed4ae1a2360750fa1fbae8e
@@ -56,7 +51,7 @@ vendor/etc/perf/qapeconfigstore.xml|43b993964384a9f8a780d1a83bf6e2511546fbad
 vendor/etc/perf/qapegameconfig.txt|d902b11f632b9950bc0bab4407ccc932a4c991f1
 vendor/etc/perf/targetavcsysnodesconfigs.xml|d9ca125dab726c9c25ef5f6cf4b313684ecb9ac4
 vendor/etc/perf/targetconfig.xml|1c3fb0b697210334810ca38f3497d3d55b6d5f3e
-vendor/etc/perf/targetresourceconfigs.xml|e89bbb34850de47788bfddede2d7c1378e82d57e
+vendor/etc/perf/targetresourceconfigs.xml|458b08a4958adda5ce79c05f2d1f966e5a0acfcd
 vendor/etc/perf/targetsysnodesconfigs.xml|1636dc769389ee9d011f72ff93639b41fd4204cb
 vendor/etc/perf/testcommonresourceconfigs.xml|5ebc7075370c64fe9994b4fdbe7b54a5eef2b34a
 vendor/etc/perf/testtargetresourceconfigs.xml|398fff35fd586c514d3aa25f5163b3241ec22a3f
